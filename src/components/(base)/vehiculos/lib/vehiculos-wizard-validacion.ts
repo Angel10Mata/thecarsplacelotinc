@@ -88,12 +88,5 @@ export function contarFotosVehiculoWizard(paths: string[]): number {
   return paths.filter((path) => !isCarPdfStoragePath(path)).length;
 }
 
-export function vehiculosWizardTieneFacturaPdf(paths: string[]): boolean {
-  return paths.some((path) => isCarPdfStoragePath(path));
-}
-
 export const MENSAJE_TOAST_FALTA_FOTOS =
   "Sube al menos una fotografía del vehículo.";
-
-export const MENSAJE_TOAST_FALTA_FACTURA =
-  "Sube la factura en PDF del vehículo.";

@@ -59,12 +59,10 @@ import {
 import {
   contarFotosVehiculoWizard,
   erroresVehiculosWizardStep1,
-  MENSAJE_TOAST_FALTA_FACTURA,
   MENSAJE_TOAST_FALTA_FOTOS,
   mensajeToastCamposWizardStep1,
   quitarErrorCampoWizardStep1,
   vehiculosWizardStep1TieneErrores,
-  vehiculosWizardTieneFacturaPdf,
   type VehiculosWizardStep1Errores,
 } from "../lib/vehiculos-wizard-validacion";
 
@@ -273,10 +271,6 @@ export default function CrearVehiculoModal({
           if (contarFotosVehiculoWizard(carImagePaths) === 0) {
             toast.warn(MENSAJE_TOAST_FALTA_FOTOS);
             setStep(2);
-            return;
-          }
-          if (!vehiculosWizardTieneFacturaPdf(carImagePaths)) {
-            toast.warn(MENSAJE_TOAST_FALTA_FACTURA);
             return;
           }
           try {
